@@ -177,6 +177,17 @@ görünümü kullanılmayacak.
 - Alt menü: Yakınımda · Plan · Harita · Sicil.
 - Dokunma hedefleri ≥44 pt; metin kontrastı ≥4.5:1.
 
+### Harita
+- **İlk açılış:** Türkiye'nin tamamı; 152 kent gerçek koordinatlarında küçük levha kareleri,
+  boyut ve ton öneme göre. Altında bölge düğmeleri (sayılarıyla) ve "Yakınıma git".
+  Sonraki açılışlar son bırakılan yerden; gezi sürerken bulunulan bölgeden açılır.
+- **Ana yollar** (Mustafa onayladı): Natural Earth yol verisi (kamu malı), Türkiye için
+  sadeleştirilip uygulamaya gömülür, çevrimdışı görünür. Genel bakışta soluk ve ince,
+  bölge yakınlığında daha belirgin. Tam sokak haritası / OSM karoları yok.
+- Günün rotası, plan yapılırken rota servisinden alınan çizgiyle ana yolların üstünde koyu
+  gösterilir (çizgi yol süresiyle birlikte saklanır).
+- Gidilen kentler haritada soluk ve tikli görünür.
+
 ### Yayın
 - iOS ve Android **aynı anda** yayınlanır (Mustafa'nın kararı). Google, kişisel hesapta yeni
   uygulama için yayından önce en az 12 test kullanıcısıyla 14 günlük kapalı test istiyor;
@@ -191,8 +202,8 @@ görünümü kullanılmayacak.
   karşılaştırmasıyla; ön hesaplama betiği.
 - Öneri sıralamasının ağırlıkları ve "sıkışık" eşiği (başlangıç önerisi: varıştan son
   girişe kalan süre, gezme süresinin yarısından azsa sıkışık).
-- Harita sekmesinin tekniği (mevcut d3 haritayı taşımak veya karo tabanlı harita), Levha
-  diline uyduğu sürece.
+- Harita sekmesinin çizim tekniği (SVG/canvas veya vektör harita kütüphanesi), aşağıdaki
+  "Harita" kararlarına ve Levha diline uyduğu sürece.
 - Kent detay sayfası, onboarding, ayarlar, giriş ekranlarının tasarımı (Levha dilinde).
 - Yönetim panelinin biçimi (Dietpair'deki `/admin` deseni örnek alınabilir).
 - Depo düzeni: uygulamanın bu depoda mı ayrı bir depoda mı yaşayacağı. Proje özel
