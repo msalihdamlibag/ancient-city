@@ -6,7 +6,7 @@
 
 **Architecture:** `app/` altında Vite + React + TypeScript tek sayfa uygulaması, Capacitor 8 ile iOS/Android'e paketlenir (canlı site yüklenmez). İş mantığı `app/src/domain/` altında saf, test edilen fonksiyonlardır; ekranlar yalnızca bunları çağırır. Kent, saat ve yol verisi derleme anında `app/src/data/` içine JSON olarak gömülür; kullanıcı verisi (gidilen kentler) cihazda Capacitor Preferences'ta tutulur.
 
-**Tech Stack:** Vite 6, React 18, TypeScript (strict), Vitest, Playwright (e2e, mevcut Chromium), Capacitor 8 (`@capacitor/geolocation`, `@capacitor/preferences`), `suncalc` (gün batımı), `@fontsource/overpass` (yazı tipi uygulamaya gömülü).
+**Tech Stack:** Vite 6, React 18, TypeScript (strict), Vitest, Playwright (e2e, mevcut Chromium), Capacitor 8 (`@capacitor/geolocation`, `@capacitor/preferences`), `suncalc` (gün batımı), `@fontsource-variable/google-sans-flex` (yazı tipi uygulamaya gömülü).
 
 **Spec:** `docs/superpowers/specs/2026-11-30-mobil-uygulama-design.md` — taslaklar: https://claude.ai/artifact/Qo2nNwi3sUKMnDxDmMNB64 ("Levha · …" artboard'ları).
 
@@ -24,7 +24,7 @@
 - Gidilen kentler hiçbir zaman önerilmez ve Yakınımda listesinde çıkmaz; Sicil'de ve haritada (soluk, tikli) görünür.
 - Çevrimdışı çalışır: hiçbir ekran ağ isteği beklemez; yazı tipi, harita ve yollar uygulamaya gömülüdür.
 - Konum yalnızca uygulama açıkken okunur (arka plan konumu yok).
-- Levha renkleri `app/src/theme.css` içinde CSS değişkeni: `--levha: #533526`, `--levha-cerceve: #F6EFE8`, `--zemin: #F2EEE6`, `--murekkep: #2A1D16`, `--ikincil: #6B5648`, `--acik: #9EE0A8`, `--sikisik: #F6CF6A`, `--uyari-zemin: #FBE3DC`, `--uyari: #7E2614`. Yazı tipi Overpass 400/600/800, sayılarda `font-variant-numeric: tabular-nums`.
+- Levha renkleri `app/src/theme.css` içinde CSS değişkeni: `--levha: #533526`, `--levha-cerceve: #F6EFE8`, `--zemin: #F2EEE6`, `--murekkep: #2A1D16`, `--ikincil: #6B5648`, `--acik: #9EE0A8`, `--sikisik: #F6CF6A`, `--uyari-zemin: #FBE3DC`, `--uyari: #7E2614`. Yazı tipi Google Sans Flex 400/600/800, sayılarda `font-variant-numeric: tabular-nums`. Hiçbir yazı kutusundan taşmaz: düğme ve etiketler `white-space: nowrap`, uzun metin satır kırar; her ekranın e2e testi 390 px genişlikte, Türkçe en uzun kent adlarıyla hiçbir metnin kutusundan taşmadığını doğrular (ortak yardımcı `app/e2e/overflow.ts`: `expectNoTextOverflow(page)`, Task 7 ilk ekranla birlikte yazar).
 - Dokunma hedefi ≥ 44 pt; metin kontrastı ≥ 4.5:1. Durum renkle tek başına anlatılmaz, yazıyla da söylenir.
 - "Sıkışık" eşiği: vardıktan sonra son girişe (serbest girişte gün batımına) kalan süre, kentin gezme süresinin yarısından azsa.
 
@@ -48,7 +48,7 @@
 - Produces: `npm run dev|build|test|e2e` komutları; `capacitor.config.ts` → `appId: "app.antikkent"` (Plan 4'te mağaza öncesi kesinleşir), `webDir: "dist"`, `server.url` **yok**.
 - Produces: `copy.ts` → `export const IMPORTANCE_LABEL: Record<'S'|'A'|'B'|'C', string>`.
 
-- [ ] **Step 1:** `npm create vite@latest app -- --template react-ts`; Vitest, Playwright, `@fontsource/overpass`, `@capacitor/core@8`, `@capacitor/cli@8`, `@capacitor/geolocation`, `@capacitor/preferences`, `suncalc` ekle. `main.tsx` Overpass 400/600/800'ü ve `theme.css`'i import eder.
+- [ ] **Step 1:** `npm create vite@latest app -- --template react-ts`; Vitest, Playwright, `@fontsource-variable/google-sans-flex`, `@capacitor/core@8`, `@capacitor/cli@8`, `@capacitor/geolocation`, `@capacitor/preferences`, `suncalc` ekle. `main.tsx` Google Sans Flex'i ve `theme.css`'i import eder.
 - [ ] **Step 2: Failing e2e** — `e2e/smoke.spec.ts`: `test('ağsız açılır')` — `context.route('**/*', r => r.request().url().startsWith('http://localhost') ? r.continue() : r.abort())` ile dış ağı keser, sayfayı açar, `expect(page.getByRole('navigation', { name: 'Ana menü' })).toBeVisible()`, ve `page.on('request')` ile localhost dışına giden istek sayısı `0`.
 - [ ] **Step 3:** Çalıştır `cd app && npx playwright test e2e/smoke.spec.ts --trace off` → FAIL (menü yok).
 - [ ] **Step 4:** `App.tsx`: dört sekmeli alt menü (`<nav aria-label="Ana menü">`: Yakınımda · Plan · Harita · Sicil; Plan sekmesi bu planda "Yakında" boş durumu gösterir), hash tabanlı basit yönlendirme (`#/yakinimda`, `#/kent/:id`, `#/harita`, `#/sicil`, `#/profil`, `#/karsilama`).

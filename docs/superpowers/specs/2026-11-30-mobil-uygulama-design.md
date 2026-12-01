@@ -167,8 +167,8 @@ görünümü kullanılmayacak.
   Her kent bir levha kartı: kahverengi zemin (#533526 civarı), içte beyaz çerçeve,
   beyaz sütun piktogramı, iri kent adı, sağda iri süre ("38 dk") ve altında km.
 - Zemin açık ve sıcak kırık beyaz (#F2EEE6 civarı): güneş altında okunurluk için.
-- Yazı ailesi: Overpass (otoyol levhası yazısından türemiş), 400/600/800; sayılar tablo
-  rakamı.
+- Yazı ailesi: Google Sans Flex (değişken), 400/600/800; sayılar tablo rakamı. Hiçbir
+  yazı kutusundan taşmaz: düğmeler tek satır (`white-space: nowrap`), uzun metin satır kırar.
 - Durum renkleri levha üzerinde: yeşil = açık / serbest giriş, sarı = sıkışık,
   kırmızı (açık zeminde uyarı kutusu) = yetişemezsin. Renk tek başına anlam taşımaz,
   her durum yazıyla da söylenir.
